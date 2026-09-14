@@ -11,11 +11,15 @@
     redirect.
 
     Put ?qr=<something> in the QR code URL (/qr?qr=plakat) to tell the codes
-    apart in Analytics; without it the source is reported as "neznamy".
+    apart in Analytics; without it it is reported as "neznamy". It arrives as
+    the event parameter qr_source, which has to be registered as an event
+    custom dimension in Analytics before it shows up in any report.
 
-    The name matters: Analytics treats s, q, search, query and keyword as
-    site-search terms and fires its own view_search_results event for them,
-    which would show the QR codes up as searches on the site.
+    Both names are deliberate. Analytics treats s, q, search, query and
+    keyword as site-search terms and fires its own view_search_results event
+    for them, so the query parameter is not called any of those; and it has a
+    built-in traffic dimension named Source, so the event parameter is not
+    called that either.
   --}}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +42,7 @@
     // event_callback runs once the hit is on its way; event_timeout makes
     // sure a blocked or slow Analytics never strands the visitor here.
     gtag('event', 'qr_scan', {
-      source: new URLSearchParams(location.search).get('qr') || 'neznamy',
+      qr_source: new URLSearchParams(location.search).get('qr') || 'neznamy',
       event_callback: go,
       event_timeout: 1000
     });
