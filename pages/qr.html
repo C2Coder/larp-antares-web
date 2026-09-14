@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  {{!--
+    Target for the printed QR codes. It exists only to be counted: the visit
+    is recorded in Analytics as a `qr_scan` event, then the browser is sent
+    on to the home page.
+
+    Deliberately standalone - no {{> head }}, no stylesheet, no main.js. The
+    visitor is only here for a moment and every extra request delays the
+    redirect.
+
+    Put ?qr=<something> in the QR code URL (/qr?qr=plakat) to tell the codes
+    apart in Analytics; without it the source is reported as "neznamy".
+
+    The name matters: Analytics treats s, q, search, query and keyword as
+    site-search terms and fires its own view_search_results event for them,
+    which would show the QR codes up as searches on the site.
+  --}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Antares LARP</title>
+  <link rel="canonical" href="{{site.url}}">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{site.gaId}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{site.gaId}}');
+
+    var home = '/';
+    // replace() rather than assign() - the QR page must not land in the
+    // history, or Back from the home page would bounce straight into it.
+    var go = function () { location.replace(home); };
+
+    // event_callback runs once the hit is on its way; event_timeout makes
+    // sure a blocked or slow Analytics never strands the visitor here.
+    gtag('event', 'qr_scan', {
+      source: new URLSearchParams(location.search).get('qr') || 'neznamy',
+      event_callback: go,
+      event_timeout: 1000
+    });
+    setTimeout(go, 1000);
+  </script>
+
+  <noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+</head>
+<body>
+  <a href="/">Pokračovat na larp-antares.cz</a>
+</body>
+</html>

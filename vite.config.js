@@ -4,8 +4,9 @@ import handlebars from 'vite-plugin-handlebars'
 import { dirname, join, resolve } from 'path'
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'fs'
 
-// Pages of the site. A new page = a new file in pages/ + a line here + a line in sitemap.xml.
-const pages = ['index', 'co-je-larp', 'tento-rocnik', 'jak-na-larp', 'o-nas']
+// Pages of the site. A new page = a new file in pages/ + a line here + a line in
+// sitemap.xml - except for a noindex page like qr, which stays out of the sitemap.
+const pages = ['index', 'co-je-larp', 'tento-rocnik', 'jak-na-larp', 'o-nas', 'qr']
 
 const siteDataPath = resolve(__dirname, 'src/site.json')
 
