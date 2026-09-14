@@ -6,9 +6,9 @@
     is recorded in Analytics as a `qr_scan` event, then the browser is sent
     on to the home page.
 
-    Deliberately standalone - no {{> head }}, no stylesheet, no main.js. The
-    visitor is only here for a moment and every extra request delays the
-    redirect.
+    Deliberately standalone - no {{> head }}, no linked stylesheet, no
+    main.js. The visitor is only here for a moment and every extra request
+    delays the redirect, so the styling below is inline.
 
     Put ?qr=<something> in the QR code URL (/qr?qr=plakat) to tell the codes
     apart in Analytics; without it it is reported as "neznamy". It arrives as
@@ -50,8 +50,73 @@
   </script>
 
   <noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+
+  {{!--
+    Inline, and no webfont - the page is gone in under a second, so a
+    stylesheet or a font request would still be in flight while the visitor
+    looks at an unstyled screen. Inknut Antiqua is named anyway for the rare
+    visitor who already has it cached from the rest of the site.
+  --}}
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      background-color: #413D35;
+      color: #CECAC0;
+      font-family: 'Inknut Antiqua', Georgia, serif;
+      text-align: center;
+      /* A fast redirect should look like nothing happened rather than like a
+         flash of a different page, so the screen only fades in if the wait
+         turns out to be long enough to notice. */
+      animation: appear 400ms ease-out 250ms backwards;
+    }
+
+    @keyframes appear { from { opacity: 0 } }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #FFDD86;
+    }
+
+    p { margin: 0; font-size: .875rem }
+
+    .spinner {
+      width: 2rem;
+      height: 2rem;
+      border: 3px solid #665B4E;
+      border-top-color: #FFDD86;
+      border-radius: 50%;
+      animation: spin 800ms linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg) } }
+
+    a {
+      color: #CECAC0;
+      font-size: .875rem;
+      text-decoration-color: #A5A197;
+      text-underline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none }
+      .spinner { animation-duration: 3s }
+    }
+  </style>
 </head>
 <body>
-  <a href="/">Pokračovat na larp-antares.cz</a>
+  <h1>Antares LARP</h1>
+  <div class="spinner" role="status" aria-label="Přesměrování"></div>
+  <p>Přesměrováváme vás na stránky tábora.</p>
+  <a href="/">Pokračovat ručně</a>
 </body>
 </html>
