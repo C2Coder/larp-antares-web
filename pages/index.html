@@ -72,10 +72,12 @@
         <h1 class="text-5xl md:text-9xl font-black fc tracking-wider text-text-light mb-4">
           ANTARES
         </h1>
-
+        
+        <!-- 
         <h2 class="text-2xl md:text-4xl font-bold fc text-text-light-muted mb-6">
           {{camp.storyTitle}}
         </h2>
+        -->
 
         <p class="fc text-lg md:text-2xl text-text-light-muted max-w-xl mx-auto italic">
           Prožijte s námi pobytový tábor v podobě larpu, kde se fantasy stává skutečností.
@@ -87,9 +89,15 @@
           <a href="/tento-rocnik" class="px-10 py-4 bg-button-primary/80 text-button-text rounded-lg hover:bg-button-primary-hover/80 transition-colors font-semibold text-lg fc">
             Tento ročník
           </a>
+          {{#if (eq camp.registrationStatus "ongoing")}}
           <a href="{{camp.registrationUrl}}" target="_blank" rel="noopener noreferrer" class="px-10 py-4 bg-button-primary/80 text-button-text rounded-lg hover:bg-button-primary-hover/80 transition-colors font-semibold text-lg fc">
             Registrace
           </a>
+          {{else}}
+          <span aria-disabled="true" title="Registrace pro rok {{camp.registrationYear}} {{#if (eq camp.registrationStatus "upcoming")}}zatím nejsou otevřeny{{else}}jsou uzavřeny{{/if}}" class="px-10 py-4 bg-button-disabled text-button-text rounded-lg font-semibold text-lg fc cursor-not-allowed select-none">
+            {{#if (eq camp.registrationStatus "upcoming")}}Registrace brzy{{else}}Registrace uzavřeny{{/if}}
+          </span>
+          {{/if}}
         </div>
       </div>
     </section>

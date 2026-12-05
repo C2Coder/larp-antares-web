@@ -133,6 +133,7 @@
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="fc font-bold text-3xl sm:text-4xl text-text">Registrace</h2>
         {{> divider }}
+        {{#if (eq camp.registrationStatus "ongoing")}}
         <p class="text-lg text-text-muted leading-relaxed mb-8">
           Registrace probíhá přes stránky <strong class="text-text">Duha 2D</strong>.
         </p>
@@ -140,6 +141,17 @@
            class="inline-block px-10 py-4 bg-button-primary text-button-text rounded-lg hover:bg-button-primary-hover transition-colors font-semibold text-lg fc">
           Přihlásit se na tábor
         </a>
+        {{else if (eq camp.registrationStatus "upcoming")}}
+        <span aria-disabled="true"
+              class="inline-block px-10 py-4 bg-button-disabled text-button-text rounded-lg font-semibold text-lg fc cursor-not-allowed select-none">
+          Registrace pro rok {{camp.registrationYear}} zatím nejsou otevřeny
+        </span>
+        {{else}}
+        <span aria-disabled="true"
+              class="inline-block px-10 py-4 bg-button-disabled text-button-text rounded-lg font-semibold text-lg fc cursor-not-allowed select-none">
+          Registrace pro rok {{camp.registrationYear}} jsou uzavřeny
+        </span>
+        {{/if}}
       </div>
     </section>
 
