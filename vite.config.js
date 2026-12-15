@@ -84,9 +84,16 @@ export default defineConfig({
           'assets/logos/logo.webp', // og:image (absolute URL in <head>)
           'assets/android-chrome-192x192.png', // icons referenced from site.webmanifest
           'assets/android-chrome-512x512.png',
+          'favicon.ico', // <link rel=icon> paths in head.hbs - Vite leaves root files alone
+          'favicon-16x16.png',
+          'favicon-32x32.png',
+          'favicon-48x48.png',
+          'apple-touch-icon.png',
+          'site.webmanifest',
           'CNAME',
           'sitemap.xml',
           'robots.txt',
+          'llms.txt',
         ]
 
         const copyDir = (src, dest) => {

@@ -7,11 +7,11 @@
 
   bg     - tile background (defaults to bg-background-light; on a light
            section use bg="bg-background-dark")
-  hidden - true hides the tile (for files that are not ready yet)
+  hidden - true leaves the tile out (for files that are not ready yet)
 --}}
+{{#unless hidden}}
 <a href="{{href}}" target="_blank" rel="noopener"
-   class="flex items-center gap-4 {{#if bg}}{{bg}}{{else}}bg-background-light{{/if}} rounded-xl p-5 border border-border hover:border-button-primary transition-colors group"
-   {{#if hidden}}style="display: none;"{{/if}}>
+   class="flex items-center gap-4 {{#if bg}}{{bg}}{{else}}bg-background-light{{/if}} rounded-xl p-5 border border-border hover:border-button-primary transition-colors group">
   <div class="w-12 h-12 bg-primary/30 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-primary/50 transition-colors">
     {{> (lookup . "icon") class="w-6 h-6 text-text" }}
   </div>
@@ -20,3 +20,4 @@
     <p class="text-sm text-text-muted">{{note}}</p>
   </div>
 </a>
+{{/unless}}

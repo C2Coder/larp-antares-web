@@ -9,20 +9,10 @@
         path="/tento-rocnik"
     }}
 
-  `path` is the page path without the domain ("" for the home page); it
+  `path` is the page path without the domain ("" for the home page, rendered as "/"); it
   feeds both canonical and og:url. Everything else - icons, fonts, OG image,
-  analytics - is the same on every page and only changes here.
+  analytics (src/analytics.js, behind the consent bar in the footer) - is the same on every page and only changes here.
 --}}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{site.gaId}}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '{{site.gaId}}');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,7 +20,7 @@
 <meta name="description" content="{{description}}">
 <meta name="keywords" content="{{keywords}}">
 <meta name="author" content="{{site.author}}">
-<link rel="canonical" href="{{site.url}}{{path}}">
+<link rel="canonical" href="{{site.url}}{{#if path}}{{path}}{{else}}/{{/if}}">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -44,7 +34,7 @@
 <meta property="og:image" content="{{site.ogImage}}">
 <meta property="og:image:alt" content="Antares LARP - letní tábor">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{site.url}}{{path}}">
+<meta property="og:url" content="{{site.url}}{{#if path}}{{path}}{{else}}/{{/if}}">
 <meta property="og:site_name" content="{{site.name}}">
 <meta property="og:locale" content="{{site.locale}}">
 

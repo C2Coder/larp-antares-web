@@ -11,6 +11,7 @@
 import { initNav } from "./nav.js";
 import { initLightbox } from "./lightbox.js";
 import { initImageFallbacks } from "./images.js";
+import "./analytics.js";
 
 initImageFallbacks();
 initNav();

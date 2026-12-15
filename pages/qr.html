@@ -25,12 +25,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Antares LARP</title>
-  <link rel="canonical" href="{{site.url}}">
+  <link rel="canonical" href="{{site.url}}/">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id={{site.gaId}}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Same consent as the rest of the site (src/analytics.js): without an
+    // Accept, GA only gets a cookieless ping, so the scan is still counted.
+    var consent = null;
+    try { consent = localStorage.getItem('antares-consent'); } catch (e) {}
+    gtag('consent', 'default', { analytics_storage: consent === 'yes' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
     gtag('config', '{{site.gaId}}');
 

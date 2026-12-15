@@ -40,14 +40,16 @@
     },
     "startDate": "{{camp.startDate}}",
     "endDate": "{{camp.endDate}}",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    {{#unless (eq camp.priceValue "----")}}
     "offers": {
       "@type": "Offer",
       "url": "{{site.url}}",
       "price": "{{camp.priceValue}}",
       "priceCurrency": "{{camp.currency}}",
-      "availability": "https://schema.org/InStock",
-      "validFrom": "2026-01-01"
+      "availability": "https://schema.org/{{#if (eq camp.registrationStatus "ongoing")}}InStock{{else}}SoldOut{{/if}}"
     },
+    {{/unless}}
     "inLanguage": "cs"
   }
   </script>
